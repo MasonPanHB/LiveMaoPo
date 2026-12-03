@@ -26,7 +26,8 @@ final class PhotosLibraryImportService: @unchecked Sendable {
 
         let script = """
         on run argv
-            tell application "Photos" to import POSIX file (item 1 of argv)
+            set sourceFile to (POSIX file (item 1 of argv)) as alias
+            tell application "Photos" to import {sourceFile}
         end run
         """
 
